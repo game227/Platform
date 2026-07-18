@@ -1,0 +1,32 @@
+{% extends "base/base.html" %}
+{% block content %}
+    <div class="container py-5">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h2 class="h4 mb-3">Profile</h2>
+                {% if can_edit %}
+                    <a class="btn btn-outline-primary btn-sm mb-3" href="{% url 'accounts_profile_edit' username=profile.user.username %}">Edit profile</a>
+                {% endif %}
+                <div class="row">
+                    <div class="col-md-4">
+                        {% if profile.avatar %}
+                            <img src="{{ profile.avatar.url }}" alt="Avatar" class="img-fluid rounded-circle" style="max-width: 180px;">
+                        {% endif %}
+                    </div>
+                    <div class="col-md-8">
+                        <p><strong>Name:</strong> {{ profile.display_name }}</p>
+                        <p><strong>Phone:</strong> {{ profile.phone|default:'-' }}</p>
+                        <p><strong>Gender:</strong> {{ profile.gender|default:'-' }}</p>
+                        <p><strong>Birth date:</strong> {{ profile.birth_date|default:'-' }}</p>
+                        <p><strong>School:</strong> {{ profile.school|default:'-' }}</p>
+                        <p><strong>Grade:</strong> {{ profile.grade|default:'-' }}</p>
+                        <p><strong>Study language:</strong> {{ profile.study_language|default:'-' }}</p>
+                        <p><strong>Target university:</strong> {{ profile.target_university|default:'-' }}</p>
+                        <p><strong>Target faculty:</strong> {{ profile.target_faculty|default:'-' }}</p>
+                        <p><strong>Preparation direction:</strong> {{ profile.preparation_direction|default:'-' }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

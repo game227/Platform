@@ -1,0 +1,76 @@
+{% extends 'base/base.html' %}
+{% block content %}
+<div class="dashboard-shell">
+  <aside class="sidebar">
+    <div class="brand">DTM Admin</div>
+    <nav>
+      {% for item in menu_items %}
+        <a class="nav-link {% if item.slug == 'dashboard' %}active{% endif %}" href="#">{{ item.label }}</a>
+      {% endfor %}
+    </nav>
+  </aside>
+  <main class="dashboard-main">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Custom Admin Panel</p>
+        <h1>Administrator Dashboard</h1>
+      </div>
+      <div class="topbar-actions">
+        <span class="pill">Operations Overview</span>
+        <a class="btn" href="{% url 'accounts_logout' %}">Logout</a>
+      </div>
+    </header>
+
+    <section class="stats-grid">
+      <div class="card stat-card"><h3>Total Users</h3><p>{{ stats.total_users }}</p></div>
+      <div class="card stat-card"><h3>Active Students</h3><p>{{ stats.active_students }}</p></div>
+      <div class="card stat-card"><h3>Teachers</h3><p>{{ stats.teachers }}</p></div>
+      <div class="card stat-card"><h3>Payments</h3><p>{{ stats.payments }}</p></div>
+    </section>
+
+    <section class="panel-grid">
+      <div class="card">
+        <h2>Today's Activity</h2>
+        <ul class="list-stack">
+          {% for user in recent_logins %}
+            <li>{{ user.get_full_name|default:user.username }} logged in recently.</li>
+          {% empty %}
+            <li>No recent activity yet.</li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div class="card">
+        <h2>Quick Actions</h2>
+        <div class="action-list">
+          <a href="#">Review Students</a>
+          <a href="#">Review Courses</a>
+          <a href="#">Open Reports</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+<style>
+  body { margin: 0; font-family: Arial, sans-serif; background: #f5f7fb; color: #172033; }
+  .dashboard-shell { display: flex; min-height: 100vh; }
+  .sidebar { width: 260px; background: linear-gradient(135deg, #0f172a, #1e293b); color: white; padding: 24px 16px; }
+  .brand { font-size: 1.25rem; font-weight: 700; margin-bottom: 24px; }
+  .nav-link { display: block; color: #dbeafe; text-decoration: none; padding: 10px 12px; border-radius: 8px; margin-bottom: 6px; }
+  .nav-link.active, .nav-link:hover { background: rgba(255,255,255,.15); }
+  .dashboard-main { flex: 1; padding: 24px; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+  .eyebrow { text-transform: uppercase; letter-spacing: .2em; color: #64748b; font-size: .75rem; margin: 0; }
+  .pill { background: #e2e8f0; padding: 8px 12px; border-radius: 999px; }
+  .btn { background: #2563eb; color: white; text-decoration: none; padding: 8px 12px; border-radius: 8px; margin-left: 10px; }
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 20px; }
+  .card { background: white; border-radius: 16px; padding: 20px; box-shadow: 0 10px 30px rgba(15, 23, 42, .06); }
+  .stat-card h3 { margin: 0 0 8px; font-size: .95rem; color: #64748b; }
+  .stat-card p { margin: 0; font-size: 1.6rem; font-weight: 700; }
+  .panel-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 16px; margin-bottom: 20px; }
+  .list-stack { margin: 0; padding-left: 18px; }
+  .action-list { display: grid; gap: 10px; }
+  .action-list a { color: #2563eb; text-decoration: none; font-weight: 600; }
+  @media (max-width: 900px) { .panel-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 700px) { .dashboard-shell { flex-direction: column; } .sidebar { width: 100%; } .topbar { flex-direction: column; align-items: flex-start; gap: 10px; } }
+</style>
+{% endblock %}
